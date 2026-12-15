@@ -1,0 +1,1 @@
+function installSyncTrigger() { ScriptApp.getProjectTriggers().filter(t=>t.getHandlerFunction()==='synchronizeSubmissions').forEach(t=>ScriptApp.deleteTrigger(t)); ScriptApp.newTrigger('synchronizeSubmissions').timeBased().everyMinutes(CONFIG.INTERVAL_MINUTES).create(); }

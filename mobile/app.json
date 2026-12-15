@@ -1,0 +1,15 @@
+{
+  "expo": {
+    "name": "MINMS",
+    "slug": "minms",
+    "scheme": "minms",
+    "plugins": [
+      "expo-router",
+      "expo-notifications",
+      "expo-secure-store"
+    ],
+    "experiments": {
+      "typedRoutes": false
+    }
+  }
+}

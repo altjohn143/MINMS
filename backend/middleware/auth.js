@@ -1,0 +1,4 @@
+import jwt from 'jsonwebtoken'; import User from '../models/User.js';
+export async function authenticate(req,res,next){try{const token=req.headers.authorization?.replace('Bearer ',''); if(!token)return res.status(401).json({message:'Authentication required'}); const {id}=jwt.verify(token,process.env.JWT_SECRET); const user=await User.findById(id); if(!user?.active)return res.status(401).json({message:'Account unavailable'}); req.user=user; next();}catch{res.status(401).json({message:'Invalid session'});}}
+export const allow=(...roles)=>(req,res,next)=>roles.includes(req.user.role)?next():res.status(403).json({message:'Insufficient permission'});
+export const importKey=(req,res,next)=>req.headers['x-import-key']===process.env.IMPORT_API_KEY?next():res.status(401).json({message:'Invalid import key'});
