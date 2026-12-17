@@ -1,3 +1,3 @@
-function synchronizeSubmissions() { const out=syncGmailSubmissions_(); const drive=syncDriveFolder_(); return {gmail:out,drive:drive}; }
+function synchronizeSubmissions() { return {gmail:syncGmailSubmissions_()}; }
 function manualSync() { return synchronizeSubmissions(); }
 function sendRevisionRequest(submission) { return sendRevisionEmail_(submission); }

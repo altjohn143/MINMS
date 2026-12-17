@@ -1,6 +1,6 @@
 # Malaya Integrated Newsroom Management System
 
-MINMS is a demonstrable paperless newsroom intake and editorial workflow prototype. Reporters continue to submit through Gmail or approved Google Drive folders; only authorized editorial, management, and MIS personnel use the applications.
+MINMS is a demonstrable paperless newsroom intake and editorial workflow prototype. Reporters submit only through Gmail, with one or more Google Drive links in the message body; only authorized editorial, management, and MIS personnel use the applications.
 
 ## Quick start
 
@@ -23,10 +23,10 @@ Open `http://localhost:5173`. Demo password for every account is `Demo123!`.
 
 ```mermaid
 flowchart LR
- R[Reporter Gmail / Drive] --> G[Apps Script]
+ R[Reporter Gmail + Drive links] --> G[Apps Script]
  G -->|HTTPS import key| A[Express API]
  A --> M[(MongoDB metadata)]
- G --> D[Managed Google Drive files]
+ G --> D[Reporter-provided Google Drive links]
  W[Web / Expo mobile] --> A
  A --> C[Mock CMS adapter]
 ```
@@ -39,10 +39,10 @@ flowchart TD
 
 ## Google Apps Script / CLASP
 
-Run `clasp create` from `google-apps-script`, then `clasp push`. Set Script Properties: `BACKEND_URL`, `IMPORT_API_KEY`, and `DRIVE_ROOT_FOLDER_ID`. Create Gmail label `MINMS/Submit`, authorize the listed scopes, and run `installSyncTrigger` once. The script only labels a message `MINMS_IMPORTED` after a successful API response. Production needs HTTPS, organization-managed Drive permissions, sender allowlisting, and an API key distinct from development.
+Run `clasp create` from `google-apps-script`, then `clasp push`. Set Script Properties: `BACKEND_URL` and `IMPORT_API_KEY`. Create Gmail label `MINMS/Submit`, authorize the listed scopes, and run `installSyncTrigger` once. An authorized reporter must include at least one `drive.google.com` or `docs.google.com` link in the email body. The script only labels a message `MINMS_IMPORTED` after a successful API response. Production needs HTTPS, organization-managed Drive permissions, sender allowlisting, and an API key distinct from development.
 
 ## Security notes and limitations
 
-The prototype includes JWT sessions, Helmet, CORS, rate limiting, backend RBAC, workflow transition enforcement, import-key protection, and no reporter login. Google OAuth identity-token verification and real CMS transfer are intentionally stubbed until company client IDs, CMS API contract, retention policy, sender allowlist, and Drive ownership rules are supplied. Mock attachments are metadata only; MongoDB never stores binary files.
+The prototype includes JWT sessions, Helmet, CORS, rate limiting, backend RBAC, workflow transition enforcement, import-key protection, and no reporter login. Google OAuth identity-token verification and real CMS transfer are intentionally stubbed until company client IDs, CMS API contract, retention policy, sender allowlist, and Drive ownership rules are supplied. MINMS stores Drive links and metadata only; MongoDB never stores reporter files.
 
 See [docs](docs/SYSTEM_ARCHITECTURE.md) for implementation detail.
