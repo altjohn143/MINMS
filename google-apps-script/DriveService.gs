@@ -4,7 +4,7 @@ function submissionFolder_(reporter, referenceId) {
   const root = minmsRootFolder_();
   const reporterFolder = childFolder_(root, reporterFolderName_(reporter));
   const submissionFolder = childFolder_(reporterFolder, referenceId);
-  return {id: submissionFolder.getId(), url: submissionFolder.getUrl(), name: submissionFolder.getName()};
+  return {id: submissionFolder.getId(), url: submissionFolder.getUrl(), name: submissionFolder.getName(), folder: submissionFolder};
 }
 
 function minmsRootFolder_() {
@@ -30,4 +30,13 @@ function reporterFolderName_(reporter) {
     .replace(/[\\/:*?"<>|]/g, '-').replace(/\s+/g, ' ').trim();
   const email = String(reporter.email || '').trim().toLowerCase();
   return email ? displayName + ' — ' + email : displayName;
+}
+
+function saveAttachments_(attachments, folder) {
+  return attachments.map(attachment => {
+    const name = attachment.getName() || 'attachment';
+    const existing = folder.getFilesByName(name);
+    const file = existing.hasNext() ? existing.next() : folder.createFile(attachment.copyBlob().setName(name));
+    return {url: file.getUrl(), fileId: file.getId(), name: file.getName(), mimeType: file.getMimeType()};
+  });
 }
