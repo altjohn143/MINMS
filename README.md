@@ -39,7 +39,7 @@ flowchart TD
 
 ## Google Apps Script / CLASP
 
-Run `clasp create` from `google-apps-script`, then `clasp push`. Set Script Properties: `BACKEND_URL` and `IMPORT_API_KEY`. Create Gmail label `MINMS/Submit`, authorize the listed scopes, and run `installSyncTrigger` once. An authorized reporter must include at least one `drive.google.com` or `docs.google.com` link in the email body. For each import, the script creates or reuses `MINMS Submissions / Reporter Name — email / MLY-year-messageId`; it never copies or moves reporter files. The script only labels a message `MINMS_IMPORTED` after a successful API response. Production needs HTTPS, organization-managed Drive permissions, sender allowlisting, and an API key distinct from development.
+Run `clasp create` from `google-apps-script`, then `clasp push`. Set Script Properties: `BACKEND_URL` and `IMPORT_API_KEY`. Create Gmail label `MINMS/Submit`, authorize the listed scopes, and run `installSyncTrigger` once. The trigger is configured to run every minute (Apps Script may schedule individual runs slightly later). An authorized reporter must include at least one `drive.google.com` or `docs.google.com` link in the email body. For each import, the script creates or reuses `MINMS Submissions / Reporter Name — email / MLY-year-messageId`; it never copies or moves reporter files. The script only labels a message `MINMS_IMPORTED` after a successful API response. Production needs HTTPS, organization-managed Drive permissions, sender allowlisting, and an API key distinct from development.
 
 ## Security notes and limitations
 
